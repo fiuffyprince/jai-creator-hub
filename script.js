@@ -1,19 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
     const navButtons = document.querySelectorAll('.nav-btn');
-    const views = document.querySelectorAll('.view');
+    const sections = document.querySelectorAll('.view-section');
 
     navButtons.forEach(button => {
         button.addEventListener('click', () => {
-            // Remove active class from all buttons and views
+            // 1. Remove active class from all buttons
             navButtons.forEach(btn => btn.classList.remove('active'));
-            views.forEach(view => view.classList.remove('active'));
-
-            // Add active class to clicked button
+            
+            // 2. Add active class to clicked button
             button.classList.add('active');
 
-            // Show the corresponding view
+            // 3. Get target section ID
             const targetId = button.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
+
+            // 4. Hide all sections and show the target
+            sections.forEach(section => {
+                if (section.id === targetId) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
         });
     });
 });
