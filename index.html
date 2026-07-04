@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creator Hub</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for typography mimicking the screenshots -->
+    <!-- Fonts matching the aesthetic: Serif for headers, Sans for UI -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -13,65 +13,96 @@
     <div class="app-container">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
-            <h1 class="logo">Hub</h1>
-            <nav>
-                <div class="nav-section">Explore</div>
-                <button class="nav-btn active" data-target="resources">Resources</button>
-                <button class="nav-btn" data-target="guides">Guides</button>
-
-                <div class="nav-section">Creator Tools</div>
+            <div class="logo">Hub.</div>
+            <nav id="nav-menu">
+                <div class="nav-group">Resources</div>
+                <button class="nav-btn active" data-target="external-resources">External Links</button>
+                <button class="nav-btn" data-target="guides">Guides & Tutorials</button>
+                
+                <div class="nav-group">Creator Tools</div>
                 <button class="nav-btn" data-target="bot-maker">Bot Maker</button>
-                <button class="nav-btn" data-target="inventory">Inventory</button>
+                <button class="nav-btn" data-target="bot-manager">Bot Inventory</button>
                 <button class="nav-btn" data-target="html-builder">HTML Builder</button>
             </nav>
         </aside>
 
         <!-- Main Content Area -->
-        <main class="content">
-            <!-- Resources Section -->
-            <section id="resources" class="view active">
-                <h2 class="page-title">External Resources</h2>
-                <p class="subtitle">Curated links and documentation.</p>
-
-                <div class="card-grid">
+        <main class="content-area">
+            
+            <!-- External Resources Section -->
+            <section id="external-resources" class="view-section active">
+                <header class="section-header">
+                    <h1>Resources</h1>
+                    <p>Curated links for CSS, LLM usage, and image generation.</p>
+                </header>
+                <div class="grid-layout">
+                    <!-- Resource Card -->
                     <div class="card">
-                        <h3>LLM Usage</h3>
-                        <p>Prompt engineering and API documentation.</p>
-                        <a href="#" class="btn-primary">View Links</a>
+                        <h3>LLM Prompting Guide</h3>
+                        <p>Advanced techniques for structuring character definitions.</p>
+                        <a href="#" class="accent-link">Read Guide ↗</a>
                     </div>
                     <div class="card">
-                        <h3>Bot Making</h3>
-                        <p>Templates, lorebook formatting, and jailbreaks.</p>
-                        <a href="#" class="btn-primary">View Links</a>
+                        <h3>CSS Masterclass</h3>
+                        <p>Documentation for custom profile styling.</p>
+                        <a href="#" class="accent-link">Read Guide ↗</a>
                     </div>
                 </div>
             </section>
 
-            <!-- Bot Maker Section -->
-            <section id="bot-maker" class="view">
-                <div class="header-flex">
-                    <div>
-                        <h2 class="page-title">Bot Maker</h2>
-                        <p class="subtitle">Draft and format character definitions.</p>
+            <!-- Bot Maker Section (Reference: screencapture-janitorai-create-character) -->
+            <section id="bot-maker" class="view-section">
+                <header class="section-header">
+                    <h1>Create a Character</h1>
+                    <p>Set up how your character looks, speaks, and behaves.</p>
+                </header>
+                <form class="form-layout">
+                    <div class="input-group">
+                        <label>Title *</label>
+                        <input type="text" placeholder="Character Name">
                     </div>
-                    <button class="btn-gradient">+ New Character</button>
-                </div>
+                    <div class="input-group">
+                        <label>Bio *</label>
+                        <textarea rows="5" placeholder="Public description..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Personality *</label>
+                        <textarea rows="8" placeholder="Define the core traits and instructions..."></textarea>
+                    </div>
+                    <button type="button" class="btn-primary">Create Character</button>
+                </form>
+            </section>
 
-                <div class="card">
-                    <label class="input-label">Character Name *</label>
-                    <input type="text" class="text-input" placeholder="Enter name...">
-
-                    <label class="input-label" style="margin-top: 20px;">Personality Definition</label>
-                    <textarea class="textarea-input" placeholder="Traits, behaviors, etc..."></textarea>
-
-                    <button class="btn-gradient" style="margin-top: 20px;">Save to Inventory</button>
+            <!-- Bot Manager Section (Reference: screencapture-janitorai-my-personas) -->
+            <section id="bot-manager" class="view-section">
+                <header class="section-header">
+                    <div class="flex-between">
+                        <div>
+                            <h1>Your Inventory</h1>
+                            <p>Manage and version control your created bots.</p>
+                        </div>
+                        <button class="btn-primary">+ New Bot</button>
+                    </div>
+                </header>
+                <div class="list-layout">
+                    <!-- List Item -->
+                    <div class="list-item">
+                        <div class="item-details">
+                            <h4>Project Alpha</h4>
+                            <span class="tag">v1.2</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-secondary">Edit</button>
+                            <button class="btn-danger">Delete</button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- Other sections (guides, inventory, etc.) would follow the same structure -->
-            <section id="guides" class="view"><h2 class="page-title">Guides</h2></section>
-            <section id="inventory" class="view"><h2 class="page-title">Inventory</h2></section>
-            <section id="html-builder" class="view"><h2 class="page-title">HTML Builder</h2></section>
+            <!-- Placeholder Sections -->
+            <section id="guides" class="view-section"><header class="section-header"><h1>Guides</h1></header></section>
+            <section id="html-builder" class="view-section"><header class="section-header"><h1>HTML Builder</h1></header></section>
+
         </main>
     </div>
 
