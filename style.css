@@ -1,198 +1,111 @@
-:root {
-    --bg-base: #242528;
-    --bg-card: #2f3036;
-    --bg-input: #1e1e22;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --border-color: #3f4047;
-    --accent-gradient: linear-gradient(90deg, #d946ef, #a855f7);
-    --font-sans: 'Inter', sans-serif;
-    --font-serif: 'Playfair Display', serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts matching the aesthetic: Serif for headers, Sans for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">Hub.</div>
+            <nav id="nav-menu">
+                <div class="nav-group">Resources</div>
+                <button class="nav-btn active" data-target="external-resources">External Links</button>
+                <button class="nav-btn" data-target="guides">Guides & Tutorials</button>
+                
+                <div class="nav-group">Creator Tools</div>
+                <button class="nav-btn" data-target="bot-maker">Bot Maker</button>
+                <button class="nav-btn" data-target="bot-manager">Bot Inventory</button>
+                <button class="nav-btn" data-target="html-builder">HTML Builder</button>
+            </nav>
+        </aside>
 
-body {
-    background-color: var(--bg-base);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    line-height: 1.5;
-}
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- External Resources Section -->
+            <section id="external-resources" class="view-section active">
+                <header class="section-header">
+                    <h1>Resources</h1>
+                    <p>Curated links for CSS, LLM usage, and image generation.</p>
+                </header>
+                <div class="grid-layout">
+                    <!-- Resource Card -->
+                    <div class="card">
+                        <h3>LLM Prompting Guide</h3>
+                        <p>Advanced techniques for structuring character definitions.</p>
+                        <a href="#" class="accent-link">Read Guide ↗</a>
+                    </div>
+                    <div class="card">
+                        <h3>CSS Masterclass</h3>
+                        <p>Documentation for custom profile styling.</p>
+                        <a href="#" class="accent-link">Read Guide ↗</a>
+                    </div>
+                </div>
+            </section>
 
-/* Layout */
-.app-container {
-    display: flex;
-    min-height: 100vh;
-}
+            <!-- Bot Maker Section (Reference: screencapture-janitorai-create-character) -->
+            <section id="bot-maker" class="view-section">
+                <header class="section-header">
+                    <h1>Create a Character</h1>
+                    <p>Set up how your character looks, speaks, and behaves.</p>
+                </header>
+                <form class="form-layout">
+                    <div class="input-group">
+                        <label>Title *</label>
+                        <input type="text" placeholder="Character Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Bio *</label>
+                        <textarea rows="5" placeholder="Public description..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Personality *</label>
+                        <textarea rows="8" placeholder="Define the core traits and instructions..."></textarea>
+                    </div>
+                    <button type="button" class="btn-primary">Create Character</button>
+                </form>
+            </section>
 
-/* Sidebar */
-.sidebar {
-    width: 260px;
-    background-color: var(--bg-base);
-    border-right: 1px solid var(--border-color);
-    padding: 30px 20px;
-    display: flex;
-    flex-direction: column;
-}
+            <!-- Bot Manager Section (Reference: screencapture-janitorai-my-personas) -->
+            <section id="bot-manager" class="view-section">
+                <header class="section-header">
+                    <div class="flex-between">
+                        <div>
+                            <h1>Your Inventory</h1>
+                            <p>Manage and version control your created bots.</p>
+                        </div>
+                        <button class="btn-primary">+ New Bot</button>
+                    </div>
+                </header>
+                <div class="list-layout">
+                    <!-- List Item -->
+                    <div class="list-item">
+                        <div class="item-details">
+                            <h4>Project Alpha</h4>
+                            <span class="tag">v1.2</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-secondary">Edit</button>
+                            <button class="btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-.logo {
-    font-family: var(--font-serif);
-    font-size: 28px;
-    margin-bottom: 40px;
-    padding-left: 10px;
-}
+            <!-- Placeholder Sections -->
+            <section id="guides" class="view-section"><header class="section-header"><h1>Guides</h1></header></section>
+            <section id="html-builder" class="view-section"><header class="section-header"><h1>HTML Builder</h1></header></section>
 
-.nav-section {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-secondary);
-    margin: 20px 0 10px 10px;
-    font-weight: 600;
-}
+        </main>
+    </div>
 
-.nav-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    text-align: left;
-    padding: 10px 12px;
-    margin-bottom: 5px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 14px;
-    transition: all 0.2s ease;
-}
-
-.nav-btn:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-}
-
-.nav-btn.active {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-/* Main Content */
-.content {
-    flex: 1;
-    padding: 40px 60px;
-    max-width: 1000px;
-}
-
-.view {
-    display: none;
-}
-
-.view.active {
-    display: block;
-}
-
-/* Typography */
-.page-title {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    margin-bottom: 5px;
-}
-
-.subtitle {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-/* UI Elements */
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background-color: var(--bg-card);
-    border-radius: 12px;
-    padding: 24px;
-    border: 1px solid var(--border-color);
-}
-
-.card h3 {
-    margin-bottom: 10px;
-    font-size: 18px;
-}
-
-.card p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.header-flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 30px;
-}
-
-/* Buttons & Inputs */
-.btn-primary {
-    background-color: transparent;
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-    padding: 8px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    display: inline-block;
-    transition: border-color 0.2s;
-}
-
-.btn-primary:hover {
-    border-color: #555;
-}
-
-.btn-gradient {
-    background: var(--accent-gradient);
-    border: none;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-family: var(--font-sans);
-}
-
-.input-label {
-    display: block;
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-
-.text-input, .textarea-input {
-    width: 100%;
-    background-color: var(--bg-input);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-    padding: 12px;
-    border-radius: 6px;
-    font-family: var(--font-sans);
-    font-size: 14px;
-}
-
-.text-input:focus, .textarea-input:focus {
-    outline: none;
-    border-color: #a855f7;
-}
-
-.textarea-input {
-    min-height: 150px;
-    resize: vertical;
-}
+    <script src="script.js"></script>
+</body>
+</html>
