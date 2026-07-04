@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for typography mimicking the screenshots -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h1 class="logo">Hub</h1>
+            <nav>
+                <div class="nav-section">Explore</div>
+                <button class="nav-btn active" data-target="resources">Resources</button>
+                <button class="nav-btn" data-target="guides">Guides</button>
+
+                <div class="nav-section">Creator Tools</div>
+                <button class="nav-btn" data-target="bot-maker">Bot Maker</button>
+                <button class="nav-btn" data-target="inventory">Inventory</button>
+                <button class="nav-btn" data-target="html-builder">HTML Builder</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Resources Section -->
+            <section id="resources" class="view active">
+                <h2 class="page-title">External Resources</h2>
+                <p class="subtitle">Curated links and documentation.</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>LLM Usage</h3>
+                        <p>Prompt engineering and API documentation.</p>
+                        <a href="#" class="btn-primary">View Links</a>
+                    </div>
+                    <div class="card">
+                        <h3>Bot Making</h3>
+                        <p>Templates, lorebook formatting, and jailbreaks.</p>
+                        <a href="#" class="btn-primary">View Links</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bot Maker Section -->
+            <section id="bot-maker" class="view">
+                <div class="header-flex">
+                    <div>
+                        <h2 class="page-title">Bot Maker</h2>
+                        <p class="subtitle">Draft and format character definitions.</p>
+                    </div>
+                    <button class="btn-gradient">+ New Character</button>
+                </div>
+
+                <div class="card">
+                    <label class="input-label">Character Name *</label>
+                    <input type="text" class="text-input" placeholder="Enter name...">
+
+                    <label class="input-label" style="margin-top: 20px;">Personality Definition</label>
+                    <textarea class="textarea-input" placeholder="Traits, behaviors, etc..."></textarea>
+
+                    <button class="btn-gradient" style="margin-top: 20px;">Save to Inventory</button>
+                </div>
+            </section>
+
+            <!-- Other sections (guides, inventory, etc.) would follow the same structure -->
+            <section id="guides" class="view"><h2 class="page-title">Guides</h2></section>
+            <section id="inventory" class="view"><h2 class="page-title">Inventory</h2></section>
+            <section id="html-builder" class="view"><h2 class="page-title">HTML Builder</h2></section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
